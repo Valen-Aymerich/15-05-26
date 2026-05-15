@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask Login</title>
+    <style>
+        body{
+            font-family: Arial;
+            margin:0;
+        }
+
+        nav{
+            background: #333;
+            color: white;
+            padding:15px;
+            display:flex;
+            justify-content: space-between;
+        }
+
+        a{
+            color: white;
+            text-decoration:none;
+        }
+    </style>
+</head>
+</head>
+    <body>
+        <nav>
+            <div>
+                Flask Login
+            </div>
+            <div>
+                {% if session.usuario %}
+                    Bienvenido {{ session.usuario.nombre }}
+                    |
+                    <a href="{{ url_for('logout') }}">
+                        Cerrar sesión
+                    </a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <div style="padding:20px;">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </body>
+</html>
